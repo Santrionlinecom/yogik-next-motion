@@ -114,7 +114,7 @@ export type Scores = { performance: number; accessibility: number; bestPractices
 // Diisi dari pengukuran nyata pada URL live.
 export const MEASURED: { tool: string; date: string; mobile: Scores | null; desktop: Scores | null } = {
   tool: 'PageSpeed Insights (pagespeed.web.dev)',
-  date: '',
-  mobile: null,
-  desktop: null,
+  date: '28 November 2026',
+  mobile: { performance: 99, accessibility: 100, bestPractices: 100, seo: 100 },
+  desktop: { performance: 100, accessibility: 100, bestPractices: 100, seo: 100 },
 }

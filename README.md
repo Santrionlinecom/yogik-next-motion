@@ -2,8 +2,8 @@
 
 Demo portofolio **Next.js (App Router, static export)** dengan **GSAP ScrollTrigger** untuk animasi scroll dan **Motion** untuk transisi halaman dan menu.
 
-- Live: https://yogik-next-motion.pages.dev/
-- Versi React + Vite (isi sama, semua animasi dengan Motion): https://yogik-react-motion.pages.dev/ · [repo](https://github.com/Santrionlinecom/yogik-react-motion)
+- Live: https://demo-next.santrionline.com/
+- Versi React + Vite (isi sama, semua animasi dengan Motion): https://demo-react.santrionline.com/ · [repo](https://github.com/Santrionlinecom/yogik-react-motion)
 
 ## Yang didemokan
 - Scroll reveal dengan `ScrollTrigger.batch`, progress bar scroll, parallax hero (scrub)

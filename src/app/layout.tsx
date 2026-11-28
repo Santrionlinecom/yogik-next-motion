@@ -5,7 +5,7 @@ import Footer from '@/components/Footer'
 import Motion from '@/components/MotionRoot'
 import ScrollFx from '@/components/ScrollFx'
 
-const BASE = 'https://yogik-next-motion.pages.dev'
+const BASE = 'https://demo-next.santrionline.com'
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE),

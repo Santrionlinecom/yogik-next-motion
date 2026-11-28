@@ -4,7 +4,7 @@ export const SITE = {
   city: 'Batu, Jawa Timur',
   thisDemo: 'Next.js App Router (static export) + GSAP ScrollTrigger + Motion',
   repo: 'https://github.com/Santrionlinecom/yogik-next-motion',
-  otherDemo: { label: 'Demo React', url: 'https://yogik-react-motion.pages.dev/' },
+  otherDemo: { label: 'Demo React', url: 'https://demo-react.santrionline.com/' },
   otherRepo: 'https://github.com/Santrionlinecom/yogik-react-motion',
   contact: 'https://masyogik.santrionline.com/',
 }

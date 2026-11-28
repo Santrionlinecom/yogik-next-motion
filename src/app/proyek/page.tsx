@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: 'Proyek · Yogik Pratama Aprilian (demo Next.js)',
   description: 'Detail proyek Yogik Pratama Aprilian: SantriOnline, situs layanan, plugin open-source hermes-memory-tidy, dan juara 1 lomba SEO 2019.',
   alternates: { canonical: '/proyek/' },
-  openGraph: { url: 'https://yogik-next-motion.pages.dev/proyek/' },
+  openGraph: { url: 'https://demo-next.santrionline.com/proyek/' },
 }
 
 export default function Page() {

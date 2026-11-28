@@ -1,69 +1,109 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import Link from 'next/link'
+import Button from '@/components/Button'
+import HeroArt from '@/components/HeroArt'
+import ScoreBoard from '@/components/ScoreBoard'
+import { PROJECTS, SITE } from '@/lib/data'
 
-export default function Home() {
+export default function Page() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.tsx</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <>
+      <section className="hero" aria-labelledby="hero-title">
+        <div className="wrap">
+          <div>
+            <p className="eyebrow rise"><span className="dot" aria-hidden="true" />{SITE.city}</p>
+            <h1 id="hero-title" className="rise" style={{ '--d': '.08s' } as React.CSSProperties}>
+              {SITE.name}
+              <span className="soft">{SITE.role}</span>
+            </h1>
+            <p className="lead rise" style={{ '--d': '.16s' } as React.CSSProperties}>
+              Saya membangun situs dan aplikasi web dengan bantuan AI (Claude Code / Codex), lalu meninjau kodenya, mengujinya di HP, dan mengukur kecepatannya sebelum rilis.
+            </p>
+            <div className="cta-row rise" style={{ '--d': '.24s' } as React.CSSProperties}>
+              <Button href="/proyek/" internal>Lihat proyek <span className="arrow" aria-hidden="true">→</span></Button>
+              <Button href={SITE.otherDemo.url} variant="ghost">{SITE.otherDemo.label}</Button>
+            </div>
+          </div>
+          <HeroArt />
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      <section className="section alt" aria-labelledby="work-title">
+        <div className="wrap">
+          <div className="section-head" data-reveal>
+            <p className="kicker">Karya nyata</p>
+            <h2 id="work-title">Yang sudah saya kerjakan</h2>
+            <p>Semua tautan di bawah bisa dibuka langsung. Tidak ada klien atau testimoni karangan.</p>
+          </div>
+          <div className="cards">
+            {PROJECTS.map((p, i) => (
+              <div key={p.slug} data-reveal>
+                <article className="card">
+                  <span className="tag">{p.tag}</span>
+                  <h3>{p.title}</h3>
+                  <p>{p.summary}</p>
+                  {p.url ? (
+                    <a className="more" href={p.url}>{p.urlLabel} <span aria-hidden="true">↗</span></a>
+                  ) : (
+                    <Link className="more" href="/proyek/">Detail <span aria-hidden="true">→</span></Link>
+                  )}
+                </article>
+              </div>
+            ))}
+          </div>
         </div>
-      </main>
-    </div>
-  );
+      </section>
+
+      <section className="section" aria-labelledby="how-title">
+        <div className="wrap">
+          <div className="section-head" data-reveal>
+            <p className="kicker">Cara kerja</p>
+            <h2 id="how-title">AI menulis draf, saya yang bertanggung jawab</h2>
+          </div>
+          <div className="steps">
+            {[
+              ['Brief jelas', 'Tujuan halaman, isi, dan batasan ditulis dulu sebelum kode dibuat.'],
+              ['Bangun dengan AI', 'Claude Code / Codex menyusun komponen; saya membaca dan merapikan hasilnya.'],
+              ['Uji dan ukur', 'Dicek di lebar HP 390 px, keyboard, gerak dikurangi, lalu diukur dengan Lighthouse.'],
+            ].map(([t, d], i) => (
+              <div key={t} data-reveal>
+                <div className="step">
+                  <b>{i + 1}</b>
+                  <h3>{t}</h3>
+                  <p>{d}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section alt" aria-labelledby="perf-title">
+        <div className="wrap">
+          <div className="section-head" data-reveal>
+            <p className="kicker">Performa</p>
+            <h2 id="perf-title">Skor Lighthouse demo ini</h2>
+            <p>Halaman diekspor statis, GSAP dimuat setelah tampilan pertama, animasi hanya memakai transform dan opacity.</p>
+          </div>
+          <div data-reveal><ScoreBoard /></div>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="next-title">
+        <div className="wrap">
+          <div data-reveal>
+            <div className="callout">
+              <div>
+                <h2 id="next-title">Bandingkan dengan versi React</h2>
+                <p>Isi yang sama, dibangun dengan React + Vite dan Motion (Framer Motion) untuk semua animasi.</p>
+              </div>
+              <div className="cta-row" style={{ marginTop: 0 }}>
+                <Button href={SITE.otherDemo.url}>Buka demo React <span className="arrow" aria-hidden="true">→</span></Button>
+                <Button href={SITE.repo} variant="ghost">Kode Next.js</Button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  )
 }

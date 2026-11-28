@@ -2,10 +2,31 @@
 import { useEffect } from 'react'
 import { usePathname } from 'next/navigation'
 
-// GSAP + ScrollTrigger are loaded after first paint (dynamic import) so they never block rendering.
-// Content is visible by default; GSAP only hides-and-reveals when motion is allowed.
+// 1) Reveal & teks per kata: IntersectionObserver + kelas CSS (tanpa GSAP, sangat ringan).
+// 2) GSAP ScrollTrigger (dimuat dinamis setelah render): bilah progres, parallax, garis waktu yang di-scrub.
+// Isi selalu terlihat tanpa JS; kelas html.motion-ok hanya dipasang bila gerak diizinkan.
 export default function ScrollFx() {
   const pathname = usePathname()
+
+  useEffect(() => {
+    ;(window as Window & { __fx?: boolean }).__fx = true
+    const root = document.documentElement
+    if (!root.classList.contains('motion-ok')) return
+    const targets = document.querySelectorAll<HTMLElement>('[data-reveal], .split-scroll')
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add('in')
+            io.unobserve(e.target)
+          }
+        })
+      },
+      { rootMargin: '0px 0px -8% 0px' },
+    )
+    targets.forEach((t) => io.observe(t))
+    return () => io.disconnect()
+  }, [pathname])
 
   useEffect(() => {
     let cleanup = () => {}
@@ -16,22 +37,22 @@ export default function ScrollFx() {
       gsap.registerPlugin(ScrollTrigger)
       const mm = gsap.matchMedia()
       mm.add('(prefers-reduced-motion: no-preference)', () => {
-        const items = gsap.utils.toArray<HTMLElement>('[data-reveal]').filter((el) => el.getBoundingClientRect().top > window.innerHeight * 0.9)
-        gsap.set(items, { opacity: 0, y: 32 })
-        ScrollTrigger.batch(items, {
-          start: 'top 88%',
-          once: true,
-          onEnter: (batch) => gsap.to(batch, { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out', stagger: 0.08, overwrite: true }),
-        })
-        gsap.to('.progress', {
+        gsap.fromTo('.progress', { scaleX: 0 }, {
           scaleX: 1,
           ease: 'none',
           scrollTrigger: { trigger: document.documentElement, start: 'top top', end: 'bottom bottom', scrub: 0.3 },
         })
         gsap.utils.toArray<HTMLElement>('[data-parallax]').forEach((el) => {
-          gsap.to(el, { yPercent: -12, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } })
+          const amt = Number(el.dataset.parallax) || 10
+          gsap.fromTo(el, { yPercent: amt / 2 }, { yPercent: -amt / 2, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } })
+        })
+        gsap.utils.toArray<HTMLElement>('[data-scrub-line]').forEach((line) => {
+          const track = line.parentElement!
+          gsap.fromTo(line, { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: track, start: 'top 70%', end: 'bottom 60%', scrub: 0.4 } })
         })
       })
+      // Tinggi halaman berubah setelah hero di-pin; segarkan posisi trigger.
+      requestAnimationFrame(() => ScrollTrigger.refresh())
       cleanup = () => mm.revert()
     })()
     return () => {

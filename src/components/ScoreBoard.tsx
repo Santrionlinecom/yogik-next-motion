@@ -36,8 +36,8 @@ export default function ScoreBoard() {
       </div>
       <p className="note">
         {MEASURED.date
-          ? `Skor Lighthouse halaman beranda demo ini, diukur dengan ${MEASURED.tool} pada ${MEASURED.date}. Ini data lab (simulasi perangkat), bukan data pengunjung nyata, dan bisa bergeser beberapa poin antar pengukuran.`
-          : 'Skor belum diukur.'}
+          ? `Skor Lighthouse halaman beranda, diukur dengan ${MEASURED.tool} pada ${MEASURED.date} di alamat live. Ini data lab (simulasi perangkat), bukan data pengunjung nyata, dan bisa bergeser beberapa poin antar pengukuran.`
+          : 'Skor belum diukur untuk versi ini.'}
       </p>
     </>
   )

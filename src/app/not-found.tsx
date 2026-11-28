@@ -5,7 +5,7 @@ export default function NotFound() {
     <section className="page-head">
       <div className="wrap">
         <h1>Halaman tidak ditemukan</h1>
-        <p>Alamat ini tidak ada di demo.</p>
+        <p className="lead">Alamat ini tidak ada di demo Lereng Merah.</p>
         <Button href="/" internal>← Kembali ke beranda</Button>
       </div>
     </section>

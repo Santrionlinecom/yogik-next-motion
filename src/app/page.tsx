@@ -1,105 +1,75 @@
 import Link from 'next/link'
 import Button from '@/components/Button'
-import HeroArt from '@/components/HeroArt'
-import ScoreBoard from '@/components/ScoreBoard'
-import { PROJECTS, SITE } from '@/lib/data'
+import HeroStory from '@/components/HeroStory'
+import ProductCard from '@/components/ProductCard'
+import Split from '@/components/Split'
+import { BRAND, MENU, VALUES } from '@/lib/data'
+
+const FEATURED = ['jus', 'pai', 'keripik']
 
 export default function Page() {
   return (
     <>
-      <section className="hero" aria-labelledby="hero-title">
-        <div className="wrap">
-          <div>
-            <p className="eyebrow rise"><span className="dot" aria-hidden="true" />{SITE.city}</p>
-            <h1 id="hero-title" className="rise" style={{ '--d': '.08s' } as React.CSSProperties}>
-              {SITE.name}
-              <span className="soft">{SITE.role}</span>
-            </h1>
-            <p className="lead rise" style={{ '--d': '.16s' } as React.CSSProperties}>
-              Saya membangun situs dan aplikasi web dengan bantuan AI (Claude Code / Codex), lalu meninjau kodenya, mengujinya di HP, dan mengukur kecepatannya sebelum rilis.
-            </p>
-            <div className="cta-row rise" style={{ '--d': '.24s' } as React.CSSProperties}>
-              <Button href="/proyek/" internal>Lihat proyek <span className="arrow" aria-hidden="true">→</span></Button>
-              <Button href={SITE.otherDemo.url} variant="ghost">{SITE.otherDemo.label}</Button>
-            </div>
-          </div>
-          <HeroArt />
-        </div>
-      </section>
+      <HeroStory />
 
-      <section className="section alt" aria-labelledby="work-title">
+      <section className="section" data-guide="unggulan" aria-labelledby="fav-title">
         <div className="wrap">
-          <div className="section-head" data-reveal>
-            <p className="kicker">Karya nyata</p>
-            <h2 id="work-title">Yang sudah saya kerjakan</h2>
-            <p>Semua tautan di bawah bisa dibuka langsung. Tidak ada klien atau testimoni karangan.</p>
+          <div className="section-head">
+            <p className="kicker">Yang paling sering dipesan</p>
+            <Split text="Tiga pilihan untuk kunjungan pertama" id="fav-title" />
+            <p data-reveal>Kalau baru pertama datang, mulai dari sini. Semua dibuat di dapur kedai pada hari yang sama.</p>
           </div>
-          <div className="cards">
-            {PROJECTS.map((p, i) => (
-              <div key={p.slug} data-reveal>
-                <article className="card">
-                  <span className="tag">{p.tag}</span>
-                  <h3>{p.title}</h3>
-                  <p>{p.summary}</p>
-                  {p.url ? (
-                    <a className="more" href={p.url}>{p.urlLabel} <span aria-hidden="true">↗</span></a>
-                  ) : (
-                    <Link className="more" href="/proyek/">Detail <span aria-hidden="true">→</span></Link>
-                  )}
-                </article>
-              </div>
+          <ul className="pgrid three">
+            {MENU.filter((i) => FEATURED.includes(i.id)).map((it, i) => (
+              <li key={it.id} data-reveal style={{ '--d': `${i * 80}ms` } as React.CSSProperties}>
+                <ProductCard item={it} />
+              </li>
             ))}
-          </div>
+          </ul>
+          <p className="more-row" data-reveal>
+            <Link href="/menu/" className="text-link">Lihat semua menu <span aria-hidden="true">→</span></Link>
+          </p>
         </div>
       </section>
 
-      <section className="section" aria-labelledby="how-title">
-        <div className="wrap">
-          <div className="section-head" data-reveal>
-            <p className="kicker">Cara kerja</p>
-            <h2 id="how-title">AI menulis draf, saya yang bertanggung jawab</h2>
+      <section className="section alt" data-guide="nilai" aria-labelledby="val-title">
+        <div className="wrap split-cols">
+          <div className="section-head">
+            <p className="kicker">Cara kami bekerja</p>
+            <Split text="Kecil, dekat kebun, dan tidak buru-buru" id="val-title" />
+            <p data-reveal>Lereng Merah sengaja tetap kecil supaya setiap gelas dan setiap pai bisa diperhatikan.</p>
           </div>
-          <div className="steps">
-            {[
-              ['Brief jelas', 'Tujuan halaman, isi, dan batasan ditulis dulu sebelum kode dibuat.'],
-              ['Bangun dengan AI', 'Claude Code / Codex menyusun komponen; saya membaca dan merapikan hasilnya.'],
-              ['Uji dan ukur', 'Dicek di lebar HP 390 px, keyboard, gerak dikurangi, lalu diukur dengan Lighthouse.'],
-            ].map(([t, d], i) => (
-              <div key={t} data-reveal>
-                <div className="step">
-                  <b>{i + 1}</b>
-                  <h3>{t}</h3>
-                  <p>{d}</p>
+          <ol className="values">
+            {VALUES.map((v, i) => (
+              <li key={v.title} data-reveal style={{ '--d': `${i * 90}ms` } as React.CSSProperties}>
+                <span className="v-n" aria-hidden="true">{i + 1}</span>
+                <div>
+                  <h3>{v.title}</h3>
+                  <p>{v.text}</p>
                 </div>
-              </div>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
-      <section className="section alt" aria-labelledby="perf-title">
+      <section className="section" data-guide="kunjungi" aria-labelledby="visit-title">
         <div className="wrap">
-          <div className="section-head" data-reveal>
-            <p className="kicker">Performa</p>
-            <h2 id="perf-title">Skor Lighthouse demo ini</h2>
-            <p>Halaman diekspor statis, GSAP dimuat setelah tampilan pertama, animasi hanya memakai transform dan opacity.</p>
-          </div>
-          <div data-reveal><ScoreBoard /></div>
-        </div>
-      </section>
-
-      <section className="section" aria-labelledby="next-title">
-        <div className="wrap">
-          <div data-reveal>
-            <div className="callout">
-              <div>
-                <h2 id="next-title">Bandingkan dengan versi React</h2>
-                <p>Isi yang sama, dibangun dengan React + Vite dan Motion (Framer Motion) untuk semua animasi.</p>
-              </div>
-              <div className="cta-row" style={{ marginTop: 0 }}>
-                <Button href={SITE.otherDemo.url}>Buka demo React <span className="arrow" aria-hidden="true">→</span></Button>
-                <Button href={SITE.repo} variant="ghost">Kode Next.js</Button>
-              </div>
+          <div className="visit" data-reveal>
+            <div className="visit-art" aria-hidden="true" data-parallax="16">
+              <svg viewBox="0 0 300 200">
+                <path d="M0 150 L80 60 L140 110 L200 50 L300 150z" fill="#ffffff" opacity=".18" />
+                <path d="M0 170 Q90 120 170 150 T300 140 V200 H0z" fill="#ffffff" opacity=".28" />
+                <circle cx="230" cy="54" r="20" fill="#ffffff" opacity=".5" />
+              </svg>
+            </div>
+            <div className="visit-copy">
+              <Split text="Mampir sore ini?" id="visit-title" className="on-dark" />
+              <p>{BRAND.address}. Buka Selasa sampai Minggu, Senin tutup.</p>
+            </div>
+            <div className="cta-row">
+              <Button href="/kontak/" internal variant="light" magnetic>Lihat jam buka <span className="arrow" aria-hidden="true">→</span></Button>
+              <Button href="/galeri/" internal variant="ghost">Intip suasana</Button>
             </div>
           </div>
         </div>
